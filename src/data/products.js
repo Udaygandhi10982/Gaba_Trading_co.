@@ -1593,18 +1593,34 @@ export const products = [
     "name": "SS POP UP waste coupling",
     "brand": "ZANTEX",
     "category": "Bathroom Accessories",
-    "description": "ZANTEX 5-inch stainless steel pop-up waste coupling for wash basins and sinks, featuring smooth pop-up drain operation and secure sealing washers.",
+    "description": "ZANTEX stainless steel pop-up waste coupling for wash basins and sinks, featuring smooth pop-up drain operation and secure sealing washers.",
     "unit": "Piece",
     "badge": "",
     "deal": false,
     "dealLabel": "",
     "sizes": [
-      "5 Inches"
+      "5 Inches",
+      "3 Inches"
     ],
+    "variantDetails": {
+      "5 Inches": {
+        "image": "/images/products/gtc048_5in.jpg",
+        "weight": "180g"
+      },
+      "3 Inches": {
+        "image": "/images/products/gtc048_3in.jpg",
+        "weight": "150g"
+      }
+    },
     "packetSizes": [],
     "image": "/images/products/gtc048_5in.jpg",
     "images": [
-      "/images/products/gtc048_5in.jpg"
+      "/images/products/gtc048_5in.jpg",
+      "/images/products/gtc048_3in.jpg"
+    ],
+    "imageLabels": [
+      "5 Inches",
+      "3 Inches"
     ],
     "specifications": [
       {
@@ -1612,12 +1628,12 @@ export const products = [
         "value": "ZANTEX"
       },
       {
-        "label": "Size",
-        "value": "5 Inches"
+        "label": "Available Sizes",
+        "value": "5 Inches, 3 Inches"
       },
       {
         "label": "Weight",
-        "value": "180g"
+        "value": "180g (5 Inches), 150g (3 Inches)"
       }
     ]
   },
@@ -2117,40 +2133,6 @@ export const products = [
       {
         "label": "Size",
         "value": "5×5"
-      }
-    ]
-  },
-  {
-    "id": "gtc064",
-    "code": "GTC064",
-    "name": "SS POP UP waste coupling",
-    "brand": "ZANTEX",
-    "category": "Bathroom Accessories",
-    "description": "ZANTEX 3-inch stainless steel pop-up waste coupling for wash basins and sinks, featuring smooth pop-up drain operation and secure sealing washers.",
-    "unit": "Piece",
-    "badge": "",
-    "deal": false,
-    "dealLabel": "",
-    "sizes": [
-      "3 Inches"
-    ],
-    "packetSizes": [],
-    "image": "/images/products/gtc048_3in.jpg",
-    "images": [
-      "/images/products/gtc048_3in.jpg"
-    ],
-    "specifications": [
-      {
-        "label": "Brand",
-        "value": "ZANTEX"
-      },
-      {
-        "label": "Size",
-        "value": "3 Inches"
-      },
-      {
-        "label": "Weight",
-        "value": "150g"
       }
     ]
   }
