@@ -30,9 +30,12 @@ export default function ProductDetailPage({ product, setSelectedCategory }) {
   const [isLightboxOpen, setIsLightboxOpen] = useState(false);
   const [lightboxImgIndex, setLightboxImgIndex] = useState(0);
 
-  // Size & Packet Options
+  // Size, Shape & Packet Options
   const sizeOptions = product && product.sizes && product.sizes.length > 0 ? product.sizes : [];
   const [selectedSize, setSelectedSize] = useState(sizeOptions[0] || null);
+
+  const shapeOptions = product && product.shapes && product.shapes.length > 0 ? product.shapes : [];
+  const [selectedShape, setSelectedShape] = useState(shapeOptions[0] || null);
 
   const packetOptions = product && product.packetSizes && product.packetSizes.length > 0
     ? product.packetSizes
@@ -55,6 +58,9 @@ export default function ProductDetailPage({ product, setSelectedCategory }) {
     setActiveImgIndex(0);
     const initialSizes = product.sizes && product.sizes.length > 0 ? product.sizes : [];
     setSelectedSize(initialSizes[0] || null);
+
+    const initialShapes = product.shapes && product.shapes.length > 0 ? product.shapes : [];
+    setSelectedShape(initialShapes[0] || null);
 
     const initialPackets = product.packetSizes && product.packetSizes.length > 0
       ? product.packetSizes
@@ -95,11 +101,27 @@ export default function ProductDetailPage({ product, setSelectedCategory }) {
     );
   }
 
+  const activeVariant = selectedSize && product?.variantDetails ? product.variantDetails[selectedSize] : null;
+  const displayBrand = (activeVariant && activeVariant.brand) || product?.brand;
+  const hasVariantWeights = Boolean(
+    product?.variantDetails && Object.values(product.variantDetails).some((v) => v && v.weight)
+  );
+  const displayWeight = activeVariant && activeVariant.weight;
+
+  const handleSizeSelect = (sz) => {
+    setSelectedSize(sz);
+    const variantImg = product?.variantDetails?.[sz]?.image;
+    if (variantImg) {
+      const idx = productImages.indexOf(variantImg);
+      if (idx !== -1) setActiveImgIndex(idx);
+    }
+  };
+
   const decQty = () => setQty(q => Math.max(1, q - 1));
   const incQty = () => setQty(q => q + 1);
 
   const handleAddToCart = () => {
-    addItem(product, qty, selectedPacket, selectedSize);
+    addItem(product, qty, selectedPacket, selectedSize, selectedShape);
     setAdded(true);
     setTimeout(() => setAdded(false), 1500);
   };
@@ -110,8 +132,8 @@ export default function ProductDetailPage({ product, setSelectedCategory }) {
 I would like to enquire about / order the following item:
 
 • Product: ${product.name}
-• Item Code: ${product.code || 'N/A'}
-• Category: ${product.category}${selectedSize ? `\n• Selected Size: ${selectedSize}` : ''}
+• Item Code: ${product.code || 'N/A'}${displayBrand ? `\n• Brand: ${displayBrand}` : ''}
+• Category: ${product.category}${selectedSize ? `\n• Selected ${product.variantLabel || 'Size'}: ${selectedSize}` : ''}${displayWeight ? `\n• Weight: ${displayWeight}` : ''}${selectedShape ? `\n• Selected Shape: ${selectedShape}` : ''}
 • Selected Packing: ${selectedPacket}
 • Required Quantity: ${qty}
 
@@ -175,7 +197,7 @@ Thank you.`;
                 />
                 {/* View label */}
                 <span className="absolute top-2 left-2 bg-white/90 backdrop-blur-sm text-[#071421] border border-gray-200 text-[10px] font-bold px-2 py-0.5 rounded-full shadow-sm">
-                  {viewLabels[activeImgIndex] || 'Product View'}
+                  {(product.imageLabels && product.imageLabels[activeImgIndex]) || viewLabels[activeImgIndex] || 'Product View'}
                 </span>
                 {/* Code badge */}
                 {product.code && (
@@ -211,7 +233,7 @@ Thank you.`;
                         <img src={img} alt={`View ${idx + 1}`} className="w-full h-full object-contain" />
                       </div>
                       <span className="text-[8px] font-black text-gray-400 uppercase tracking-tight mt-0.5 truncate max-w-full px-0.5 block">
-                        {viewLabels[idx] || `View ${idx + 1}`}
+                        {(product.imageLabels && product.imageLabels[idx]) || viewLabels[idx] || `View ${idx + 1}`}
                       </span>
                     </button>
                   ))}
@@ -239,6 +261,21 @@ Thank you.`;
                 {product.name}
               </h1>
 
+              {(displayBrand || hasVariantWeights) && (
+                <div className="mb-2 flex flex-wrap items-center gap-2">
+                  {displayBrand && (
+                    <span className="inline-block bg-[#071421]/5 text-[#071421] border border-gray-200 text-[11px] font-extrabold px-2.5 py-0.5 rounded-md tracking-wide">
+                      Brand: {displayBrand}
+                    </span>
+                  )}
+                  {hasVariantWeights && (
+                    <span className="inline-block bg-gray-50 text-[#071421] border border-gray-200 text-[11px] font-extrabold px-2.5 py-0.5 rounded-md tracking-wide">
+                      Weight: {displayWeight || 'Not Specified'}
+                    </span>
+                  )}
+                </div>
+              )}
+
               {/* Stock status */}
               <div className="flex items-center gap-1.5 mb-3">
                 <span className="w-2 h-2 bg-green-500 rounded-full inline-block animate-pulse" />
@@ -261,7 +298,7 @@ Thank you.`;
                     <div className="flex items-center justify-between mb-2">
                       <span className="text-[11px] font-black text-[#071421] uppercase tracking-wider flex items-center gap-1.5">
                         <span className="w-2 h-2 rounded-full bg-[#071421]"></span>
-                        Select Size:
+                        Select {product.variantLabel || 'Size'}:
                       </span>
                       {selectedSize && (
                         <span className="text-[11px] font-bold text-[#FF7A00]">
@@ -276,7 +313,7 @@ Thank you.`;
                           <button
                             key={sz}
                             type="button"
-                            onClick={() => setSelectedSize(sz)}
+                            onClick={() => handleSizeSelect(sz)}
                             className={`text-[12px] font-extrabold px-3.5 py-2 rounded-xl border-2 transition-all cursor-pointer ${
                               isSelected
                                 ? 'bg-[#071421] text-[#FF7A00] border-[#071421] shadow-md ring-2 ring-[#FF7A00]/20'
@@ -284,6 +321,52 @@ Thank you.`;
                             }`}
                           >
                             {sz}
+                          </button>
+                        );
+                      })}
+                    </div>
+                    {hasVariantWeights && (
+                      <div className="mt-2.5 inline-flex items-center gap-2 bg-gray-50 border border-gray-200 rounded-xl px-3.5 py-1.5">
+                        <span className="text-[11px] font-black text-gray-500 uppercase tracking-wider">
+                          Weight:
+                        </span>
+                        <span className="text-[12px] font-extrabold text-[#071421]">
+                          {displayWeight || 'Not Specified'}
+                        </span>
+                      </div>
+                    )}
+                  </div>
+                )}
+
+                {/* Shape Selector */}
+                {shapeOptions.length > 0 && (
+                  <div>
+                    <div className="flex items-center justify-between mb-2">
+                      <span className="text-[11px] font-black text-[#071421] uppercase tracking-wider flex items-center gap-1.5">
+                        <span className="w-2 h-2 rounded-full bg-[#071421]"></span>
+                        Select Shape:
+                      </span>
+                      {selectedShape && (
+                        <span className="text-[11px] font-bold text-[#FF7A00]">
+                          Selected: {selectedShape}
+                        </span>
+                      )}
+                    </div>
+                    <div className="flex flex-wrap gap-2">
+                      {shapeOptions.map((sh) => {
+                        const isSelected = selectedShape === sh;
+                        return (
+                          <button
+                            key={sh}
+                            type="button"
+                            onClick={() => setSelectedShape(sh)}
+                            className={`text-[12px] font-extrabold px-3.5 py-2 rounded-xl border-2 transition-all cursor-pointer ${
+                              isSelected
+                                ? 'bg-[#071421] text-[#FF7A00] border-[#071421] shadow-md ring-2 ring-[#FF7A00]/20'
+                                : 'bg-white text-gray-700 border-gray-200 hover:border-gray-400 hover:bg-gray-50'
+                            }`}
+                          >
+                            {sh}
                           </button>
                         );
                       })}
@@ -483,7 +566,7 @@ Thank you.`;
                 <div
                   key={rel.id}
                   onClick={() => {
-                    const slug = getProductSlug(rel.name || rel.code);
+                    const slug = getProductSlug(rel);
                     navigate(`/products/${slug}`);
                   }}
                   className="bg-white border border-gray-200 rounded-xl p-3 cursor-pointer hover:shadow-md hover:-translate-y-0.5 transition-all group"

@@ -9,9 +9,12 @@ export default function ProductCard({ product }) {
   const [qty, setQty] = useState(1);
   const [added, setAdded] = useState(false);
   
-  // Default size & packet options
+  // Default size, shape & packet options
   const sizeOptions = product.sizes && product.sizes.length > 0 ? product.sizes : [];
   const [selectedSize, setSelectedSize] = useState(sizeOptions[0] || null);
+
+  const shapeOptions = product.shapes && product.shapes.length > 0 ? product.shapes : [];
+  const [selectedShape, setSelectedShape] = useState(shapeOptions[0] || null);
 
   const packetOptions = product.packetSizes && product.packetSizes.length > 0 
     ? product.packetSizes 
@@ -19,7 +22,7 @@ export default function ProductCard({ product }) {
   const [selectedPacket, setSelectedPacket] = useState(packetOptions[0]);
 
   const handleAdd = () => {
-    addItem(product, qty, selectedPacket, selectedSize);
+    addItem(product, qty, selectedPacket, selectedSize, selectedShape);
     setAdded(true);
     setQty(1);
     setTimeout(() => setAdded(false), 1500);
@@ -29,9 +32,17 @@ export default function ProductCard({ product }) {
   const incQty = () => setQty(q => q + 1);
 
   const handleCardClick = () => {
-    const slug = getProductSlug(product.name || product.code);
+    const slug = getProductSlug(product);
     navigate(`/products/${slug}`);
   };
+
+  const activeVariant = selectedSize && product.variantDetails ? product.variantDetails[selectedSize] : null;
+  const displayImage = (activeVariant && activeVariant.image) || product.image;
+  const displayBrand = (activeVariant && activeVariant.brand) || product.brand;
+  const hasVariantWeights = Boolean(
+    product.variantDetails && Object.values(product.variantDetails).some((v) => v && v.weight)
+  );
+  const displayWeight = activeVariant && activeVariant.weight;
 
   // Compute discount percentage if originalPrice exists
   const discountPct =
@@ -47,7 +58,7 @@ export default function ProductCard({ product }) {
         className="relative h-48 bg-gray-50 overflow-hidden cursor-pointer flex items-center justify-center p-2"
       >
         <img
-          src={product.image}
+          src={displayImage}
           alt={product.name}
           className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-300 drop-shadow-sm"
           loading="lazy"
@@ -68,11 +79,11 @@ export default function ProductCard({ product }) {
       <div className="p-3.5 flex flex-col flex-1">
         <div onClick={handleCardClick} className="cursor-pointer flex flex-col mb-3">
           <div className="flex items-center justify-between gap-1 mb-1">
-            <span className="text-[#FF7A00] text-[10px] font-black uppercase tracking-wider">
+            <span className="text-[#FF7A00] text-[10px] font-black uppercase tracking-wider truncate">
               {product.category}
             </span>
             {product.code && (
-              <span className="text-gray-400 text-[10px] font-mono font-bold">
+              <span className="text-gray-400 text-[10px] font-mono font-bold shrink-0">
                 {product.code}
               </span>
             )}
@@ -82,13 +93,19 @@ export default function ProductCard({ product }) {
             {product.name}
           </h3>
 
+          {displayBrand && (
+            <span className="inline-block self-start bg-[#071421]/5 text-[#071421] border border-gray-200 text-[10px] font-extrabold px-2 py-0.5 rounded mb-1.5 tracking-wide">
+              Brand: {displayBrand}
+            </span>
+          )}
+
           <p className="text-gray-500 text-xs line-clamp-2 mb-2 leading-relaxed">
             {product.description}
           </p>
         </div>
 
-        {/* Interactive Size & Packaging Selection Chips (Amazon / Flipkart Style S/M/L Options) */}
-        {(sizeOptions.length > 0 || packetOptions.length > 0) && (
+        {/* Interactive Size, Shape & Packaging Selection Chips (Amazon / Flipkart Style S/M/L Options) */}
+        {(sizeOptions.length > 0 || shapeOptions.length > 0 || packetOptions.length > 0) && (
           <div className="mb-3 pt-2 border-t border-gray-100 flex flex-col gap-2">
             
             {/* Size Options */}
@@ -96,7 +113,7 @@ export default function ProductCard({ product }) {
               <div>
                 <div className="flex items-center gap-1 mb-1">
                   <span className="text-[10px] font-bold text-gray-500 uppercase tracking-wider">
-                    Size:
+                    {product.variantLabel || 'Size'}:
                   </span>
                   {selectedSize && (
                     <span className="text-[10px] font-extrabold text-[#071421] truncate">{selectedSize}</span>
@@ -120,6 +137,52 @@ export default function ProductCard({ product }) {
                         }`}
                       >
                         {sz}
+                      </button>
+                    );
+                  })}
+                </div>
+                {hasVariantWeights && (
+                  <div className="mt-1.5 flex items-center justify-between bg-gray-50 border border-gray-200 rounded-md px-2 py-1">
+                    <span className="text-[10px] font-bold text-gray-500 uppercase tracking-wider">
+                      Weight:
+                    </span>
+                    <span className="text-[10px] font-extrabold text-[#071421]">
+                      {displayWeight || 'Not Specified'}
+                    </span>
+                  </div>
+                )}
+              </div>
+            )}
+
+            {/* Packaging Options */}
+            {shapeOptions.length > 0 && (
+              <div>
+                <div className="flex items-center gap-1 mb-1">
+                  <span className="text-[10px] font-bold text-gray-500 uppercase tracking-wider">
+                    Shape:
+                  </span>
+                  {selectedShape && (
+                    <span className="text-[10px] font-extrabold text-[#071421] truncate">{selectedShape}</span>
+                  )}
+                </div>
+                <div className="flex flex-wrap gap-1">
+                  {shapeOptions.map((sh) => {
+                    const isSelected = selectedShape === sh;
+                    return (
+                      <button
+                        key={sh}
+                        type="button"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          setSelectedShape(sh);
+                        }}
+                        className={`text-[10px] font-bold px-2 py-0.5 rounded border transition-all cursor-pointer ${
+                          isSelected
+                            ? 'bg-[#071421] text-[#FF7A00] border-[#071421] shadow-sm'
+                            : 'bg-gray-50 text-gray-700 border-gray-200 hover:border-gray-400 hover:bg-white'
+                        }`}
+                      >
+                        {sh}
                       </button>
                     );
                   })}

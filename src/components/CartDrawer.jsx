@@ -106,8 +106,10 @@ export default function CartDrawer() {
             <>
               {/* Cart items */}
               <div>
-                {cartItems.map(item => (
-                  <div key={item.id} className="flex gap-3 py-3 border-b border-gray-100 last:border-0">
+                {cartItems.map(item => {
+                  const rowKey = item.itemKey || item.id;
+                  return (
+                  <div key={rowKey} className="flex gap-3 py-3 border-b border-gray-100 last:border-0">
                     {/* Thumbnail */}
                     <div className="w-16 h-16 rounded-lg overflow-hidden bg-gray-100 shrink-0">
                       <img
@@ -133,8 +135,17 @@ export default function CartDrawer() {
                         </span>
                       )}
                       <div className="flex flex-wrap items-center gap-x-2 text-[11px] font-bold text-gray-600 mb-0.5">
+                        {item.brand && (
+                          <span>Brand: <strong className="text-[#071421]">{item.brand}</strong></span>
+                        )}
                         {item.selectedSize && (
-                          <span>Size: <strong className="text-[#071421]">{item.selectedSize}</strong></span>
+                          <span>{item.variantLabel || 'Size'}: <strong className="text-[#071421]">{item.selectedSize}</strong></span>
+                        )}
+                        {item.weight && (
+                          <span>Weight: <strong className="text-[#071421]">{item.weight}</strong></span>
+                        )}
+                        {item.selectedShape && (
+                          <span>Shape: <strong className="text-[#071421]">{item.selectedShape}</strong></span>
                         )}
                         {item.selectedPacket && (
                           <span>Packing: <strong className="text-[#071421]">{item.selectedPacket}</strong></span>
@@ -150,7 +161,7 @@ export default function CartDrawer() {
                       <div className="flex items-center gap-2 mt-2">
                         <div className="flex items-center border border-gray-200 rounded-lg overflow-hidden bg-gray-50">
                           <button
-                            onClick={() => updateQuantity(item.id, item.quantity - 1)}
+                            onClick={() => updateQuantity(rowKey, item.quantity - 1)}
                             className="w-7 h-7 flex items-center justify-center text-gray-500 hover:bg-gray-200 transition-colors"
                             aria-label="Decrease quantity"
                           >
@@ -160,7 +171,7 @@ export default function CartDrawer() {
                             {item.quantity}
                           </span>
                           <button
-                            onClick={() => updateQuantity(item.id, item.quantity + 1)}
+                            onClick={() => updateQuantity(rowKey, item.quantity + 1)}
                             className="w-7 h-7 flex items-center justify-center text-gray-500 hover:bg-gray-200 transition-colors"
                             aria-label="Increase quantity"
                           >
@@ -173,14 +184,15 @@ export default function CartDrawer() {
 
                     {/* Remove */}
                     <button
-                      onClick={() => removeItem(item.id)}
+                      onClick={() => removeItem(rowKey)}
                       className="text-gray-300 hover:text-red-500 transition-colors shrink-0 mt-0.5 cursor-pointer"
                       aria-label={`Remove ${item.name}`}
                     >
                       <X size={16} />
                     </button>
                   </div>
-                ))}
+                  );
+                })}
               </div>
 
               {/* Customer details (optional) */}

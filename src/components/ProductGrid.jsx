@@ -31,6 +31,8 @@ export default function ProductGrid({ selectedCategory, searchQuery }) {
       const q = effectiveSearch.toLowerCase().trim();
       result = result.filter(p =>
         (p.code && p.code.toLowerCase().includes(q)) ||
+        (p.brand && p.brand.toLowerCase().includes(q)) ||
+        (p.sizes && p.sizes.some(s => s.toLowerCase().includes(q))) ||
         p.name.toLowerCase().includes(q) ||
         p.category.toLowerCase().includes(q) ||
         p.description.toLowerCase().includes(q)

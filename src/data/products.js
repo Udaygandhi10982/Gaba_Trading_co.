@@ -8,6 +8,7 @@ export const categories = [
   { id: 'CPVC Fittings', name: 'CPVC Fittings', emoji: '🟡' },
   { id: 'Pipes & Hoses', name: 'Pipes & Hoses', emoji: '📏' },
   { id: 'Valves & Spindles', name: 'Valves & Spindles', emoji: '🔧' },
+  { id: 'Bathroom Accessories', name: 'Bathroom Accessories', emoji: '🔩' },
 ];
 
 export const products = [
@@ -1556,12 +1557,608 @@ export const products = [
         "value": "3 Meter"
       }
     ]
+  },
+  {
+    "id": "gtc047",
+    "code": "GTC047",
+    "name": "Brass Concealed Disc",
+    "category": "Valves & Spindles",
+    "description": "Precision-machined 1/2 inch brass concealed disc spindle engineered for concealed stop cocks and wall mixer valves with durable O-ring sealing.",
+    "unit": "Piece",
+    "badge": "",
+    "deal": false,
+    "dealLabel": "",
+    "sizes": [
+      "1/2 Inches"
+    ],
+    "packetSizes": [],
+    "image": "/images/products/gtc047.jpg",
+    "images": [
+      "/images/products/gtc047.jpg"
+    ],
+    "specifications": [
+      {
+        "label": "Weight",
+        "value": "63-64 g"
+      },
+      {
+        "label": "Size",
+        "value": "1/2 Inches"
+      }
+    ]
+  },
+  {
+    "id": "gtc048",
+    "code": "GTC048",
+    "name": "SS POP UP waste coupling",
+    "brand": "ZANTEX",
+    "category": "Bathroom Accessories",
+    "description": "ZANTEX 5-inch stainless steel pop-up waste coupling for wash basins and sinks, featuring smooth pop-up drain operation and secure sealing washers.",
+    "unit": "Piece",
+    "badge": "",
+    "deal": false,
+    "dealLabel": "",
+    "sizes": [
+      "5 Inches"
+    ],
+    "packetSizes": [],
+    "image": "/images/products/gtc048_5in.jpg",
+    "images": [
+      "/images/products/gtc048_5in.jpg"
+    ],
+    "specifications": [
+      {
+        "label": "Brand",
+        "value": "ZANTEX"
+      },
+      {
+        "label": "Size",
+        "value": "5 Inches"
+      },
+      {
+        "label": "Weight",
+        "value": "180g"
+      }
+    ]
+  },
+  {
+    "id": "gtc049",
+    "code": "GTC049",
+    "name": "Teflon Tape",
+    "brand": "ZANTEX",
+    "category": "All Products",
+    "description": "ZANTEX 12-meter PTFE Teflon thread sealing tape for clean, leak-proof sealing of threaded pipes, taps, and plumbing joints.",
+    "unit": "Piece",
+    "badge": "",
+    "deal": false,
+    "dealLabel": "",
+    "sizes": [
+      "12 Meter"
+    ],
+    "packetSizes": [],
+    "image": "/images/products/gtc049.jpg",
+    "images": [
+      "/images/products/gtc049.jpg"
+    ],
+    "specifications": [
+      {
+        "label": "Brand",
+        "value": "ZANTEX"
+      },
+      {
+        "label": "Size",
+        "value": "12 Meter"
+      }
+    ]
+  },
+  {
+    "id": "gtc050",
+    "code": "GTC050",
+    "name": "PVC Push Cock",
+    "category": "PVC Taps",
+    "description": "Durable white PVC push cock tap with a convenient spring-return push button mechanism for controlled water dispensing in bathrooms and utility areas.",
+    "unit": "Piece",
+    "badge": "",
+    "deal": false,
+    "dealLabel": "",
+    "sizes": [],
+    "packetSizes": [
+      "10 Pcs/Box"
+    ],
+    "image": "/images/products/gtc050.jpg",
+    "images": [
+      "/images/products/gtc050.jpg"
+    ],
+    "specifications": [
+      {
+        "label": "Packing",
+        "value": "10 Pcs/Box"
+      }
+    ]
+  },
+  {
+    "id": "gtc051",
+    "code": "GTC051",
+    "name": "SS Nozzel 2in1",
+    "category": "Faucets & Taps",
+    "description": "Stainless steel 2-in-1 threaded hose nozzle connector designed for firm attachment between water taps and flexible hoses.",
+    "unit": "Piece",
+    "badge": "",
+    "deal": false,
+    "dealLabel": "",
+    "sizes": [],
+    "packetSizes": [],
+    "image": "/images/products/gtc051.jpg",
+    "images": [
+      "/images/products/gtc051.jpg"
+    ],
+    "specifications": [
+      {
+        "label": "Weight",
+        "value": "24g"
+      }
+    ]
+  },
+  {
+    "id": "gtc052",
+    "code": "GTC052",
+    "name": "SS Zali Square and Round",
+    "category": "Bathroom Accessories",
+    "description": "Stainless steel floor drain grating (zali) in square and round slotted designs to prevent drain blockages while maintaining smooth water drainage.",
+    "unit": "Piece",
+    "badge": "",
+    "deal": false,
+    "dealLabel": "",
+    "sizes": [
+      "4 Inches",
+      "5 Inches",
+      "6 Inches"
+    ],
+    "shapes": [
+      "Round",
+      "Square"
+    ],
+    "packetSizes": [],
+    "image": "/images/products/gtc052.jpg",
+    "images": [
+      "/images/products/gtc052.jpg"
+    ],
+    "specifications": [
+      {
+        "label": "Available Sizes",
+        "value": "4, 5, 6 Inches"
+      },
+      {
+        "label": "Shapes",
+        "value": "Round, Square"
+      }
+    ]
+  },
+  {
+    "id": "gtc053",
+    "code": "GTC053",
+    "name": "SS Flange",
+    "category": "Bathroom Accessories",
+    "description": "Circular wall flange cover plate designed to neatly conceal pipe wall openings around taps, angle valves, and shower fittings.",
+    "unit": "Piece",
+    "badge": "",
+    "deal": false,
+    "dealLabel": "",
+    "sizes": [],
+    "packetSizes": [],
+    "image": "/images/products/gtc053.jpg",
+    "images": [
+      "/images/products/gtc053.jpg"
+    ],
+    "specifications": [
+      {
+        "label": "Weight",
+        "value": "12-13g"
+      }
+    ]
+  },
+  {
+    "id": "gtc054",
+    "code": "GTC054",
+    "name": "Teflon Tape",
+    "brand": "MALVIN",
+    "category": "All Products",
+    "description": "MALVIN 12-meter PTFE Teflon thread sealing tape for dependable, watertight sealing on threaded plumbing joints and fittings.",
+    "unit": "Piece",
+    "badge": "",
+    "deal": false,
+    "dealLabel": "",
+    "sizes": [
+      "12 Meter"
+    ],
+    "packetSizes": [],
+    "image": "/images/products/gtc054.jpg",
+    "images": [
+      "/images/products/gtc054.jpg"
+    ],
+    "specifications": [
+      {
+        "label": "Brand",
+        "value": "MALVIN"
+      },
+      {
+        "label": "Size",
+        "value": "12 Meter"
+      }
+    ]
+  },
+  {
+    "id": "gtc055",
+    "code": "GTC055",
+    "name": "Syphone Kit",
+    "brand": "MALVIN",
+    "category": "Bathroom Accessories",
+    "description": "MALVIN internal toilet flush tank syphone fitting kit with float valve, flush mechanism, and push button for smooth cistern performance.",
+    "unit": "Set",
+    "badge": "",
+    "deal": false,
+    "dealLabel": "",
+    "sizes": [
+      "6 Inches",
+      "8 Inches",
+      "10 Inches",
+      "12 Inches"
+    ],
+    "packetSizes": [],
+    "image": "/images/products/gtc055.jpg",
+    "images": [
+      "/images/products/gtc055.jpg"
+    ],
+    "specifications": [
+      {
+        "label": "Brand",
+        "value": "MALVIN"
+      },
+      {
+        "label": "Available Sizes",
+        "value": "6, 8, 10, 12 Inches"
+      }
+    ]
+  },
+  {
+    "id": "gtc056",
+    "code": "GTC056",
+    "name": "SS Angle Valve",
+    "category": "Valves & Spindles",
+    "description": "Chrome-plated stainless steel angle valve for controlling water flow to basins, toilets, and geysers across Opel, Vignit, Fusion, Arya, and Leechi models.",
+    "unit": "Piece",
+    "badge": "",
+    "deal": false,
+    "dealLabel": "",
+    "variantLabel": "Model",
+    "sizes": [
+      "Opel (MALVIN)",
+      "Vignit (MALVIN)",
+      "Fusion (MALVIN)",
+      "Arya (OSSIN)",
+      "Leechi (ZANTEX)"
+    ],
+    "variantDetails": {
+      "Opel (MALVIN)": {
+        "brand": "MALVIN",
+        "model": "Opel",
+        "weight": "154-156g",
+        "image": "/images/products/gtc056_opel.jpg"
+      },
+      "Vignit (MALVIN)": {
+        "brand": "MALVIN",
+        "model": "Vignit",
+        "weight": "153-155g",
+        "image": "/images/products/gtc056_vignit.jpg"
+      },
+      "Fusion (MALVIN)": {
+        "brand": "MALVIN",
+        "model": "Fusion",
+        "weight": "152-155g",
+        "image": "/images/products/gtc056_fusion.jpg"
+      },
+      "Arya (OSSIN)": {
+        "brand": "OSSIN",
+        "model": "Arya",
+        "weight": "135-138g",
+        "image": "/images/products/gtc056_arya.jpg"
+      },
+      "Leechi (ZANTEX)": {
+        "brand": "ZANTEX",
+        "model": "Leechi",
+        "image": "/images/products/gtc056_leechi.jpg"
+      }
+    },
+    "packetSizes": [],
+    "image": "/images/products/gtc056_opel.jpg",
+    "images": [
+      "/images/products/gtc056_opel.jpg",
+      "/images/products/gtc056_vignit.jpg",
+      "/images/products/gtc056_fusion.jpg",
+      "/images/products/gtc056_arya.jpg",
+      "/images/products/gtc056_leechi.jpg"
+    ],
+    "imageLabels": [
+      "Opel",
+      "Vignit",
+      "Fusion",
+      "Arya",
+      "Leechi"
+    ],
+    "specifications": [
+      {
+        "label": "Models & Brands",
+        "value": "Opel (MALVIN), Vignit (MALVIN), Fusion (MALVIN), Arya (OSSIN), Leechi (ZANTEX)"
+      },
+      {
+        "label": "Opel (MALVIN) Weight",
+        "value": "154-156g"
+      },
+      {
+        "label": "Vignit (MALVIN) Weight",
+        "value": "153-155g"
+      },
+      {
+        "label": "Fusion (MALVIN) Weight",
+        "value": "152-155g"
+      },
+      {
+        "label": "Arya (OSSIN) Weight",
+        "value": "135-138g"
+      }
+    ]
+  },
+  {
+    "id": "gtc057",
+    "code": "GTC057",
+    "name": "CP Waste Coupling",
+    "brand": "MALVIN",
+    "category": "Bathroom Accessories",
+    "description": "MALVIN 4-inch chrome-plated waste coupling with slotted drain strainer, brass lock nut, and heavy sealing washers for wash basins.",
+    "unit": "Piece",
+    "badge": "",
+    "deal": false,
+    "dealLabel": "",
+    "sizes": [
+      "4 Inches"
+    ],
+    "packetSizes": [],
+    "image": "/images/products/gtc057.jpg",
+    "images": [
+      "/images/products/gtc057.jpg"
+    ],
+    "specifications": [
+      {
+        "label": "Brand",
+        "value": "MALVIN"
+      },
+      {
+        "label": "Size",
+        "value": "4 Inches"
+      },
+      {
+        "label": "Weight",
+        "value": "198-200g"
+      }
+    ]
+  },
+  {
+    "id": "gtc058",
+    "code": "GTC058",
+    "name": "SS Shower Arm",
+    "brand": "MALVIN",
+    "category": "Showers",
+    "description": "MALVIN square stainless steel wall-mounted shower arm designed for overhead shower heads, available in 9, 12, 15, and 18 inch lengths.",
+    "unit": "Piece",
+    "badge": "",
+    "deal": false,
+    "dealLabel": "",
+    "sizes": [
+      "9 Inches",
+      "12 Inches",
+      "15 Inches",
+      "18 Inches"
+    ],
+    "packetSizes": [],
+    "image": "/images/products/gtc058.jpg",
+    "images": [
+      "/images/products/gtc058.jpg"
+    ],
+    "specifications": [
+      {
+        "label": "Brand",
+        "value": "MALVIN"
+      },
+      {
+        "label": "Available Sizes",
+        "value": "9, 12, 15, 18 Inches"
+      }
+    ]
+  },
+  {
+    "id": "gtc059",
+    "code": "GTC059",
+    "name": "SS Extension Nipple",
+    "category": "All Products",
+    "description": "Threaded stainless steel extension nipple used to extend recessed wall pipe outlets for proper tap, mixer, and angle valve alignment.",
+    "unit": "Piece",
+    "badge": "",
+    "deal": false,
+    "dealLabel": "",
+    "sizes": [
+      "1 Inch",
+      "1½ Inches",
+      "2 Inches",
+      "2½ Inches",
+      "3 Inches"
+    ],
+    "packetSizes": [],
+    "image": "/images/products/gtc059.jpg",
+    "images": [
+      "/images/products/gtc059.jpg"
+    ],
+    "specifications": [
+      {
+        "label": "Available Sizes",
+        "value": "1, 1½, 2, 2½, 3 Inches"
+      }
+    ]
+  },
+  {
+    "id": "gtc060",
+    "code": "GTC060",
+    "name": "SS Zet Sprey Butterfly",
+    "brand": "MALVIN",
+    "category": "Health & Jet Sprays",
+    "description": "MALVIN stainless steel butterfly-mount jet spray assembly complete with flexible braided hose and nozzle for hygienic toilet cleaning.",
+    "unit": "Set",
+    "badge": "",
+    "deal": false,
+    "dealLabel": "",
+    "sizes": [],
+    "packetSizes": [],
+    "image": "/images/products/gtc060.jpg",
+    "images": [
+      "/images/products/gtc060.jpg"
+    ],
+    "specifications": [
+      {
+        "label": "Brand",
+        "value": "MALVIN"
+      }
+    ]
+  },
+  {
+    "id": "gtc061",
+    "code": "GTC061",
+    "name": "PVC Sink Coupling",
+    "brand": "MALVIN",
+    "category": "Bathroom Accessories",
+    "description": "MALVIN 4-inch sink waste coupling featuring a slotted basket strainer and lightweight construction for kitchen and utility sinks.",
+    "unit": "Piece",
+    "badge": "",
+    "deal": false,
+    "dealLabel": "",
+    "sizes": [
+      "4 Inches"
+    ],
+    "packetSizes": [],
+    "image": "/images/products/gtc061.jpg",
+    "images": [
+      "/images/products/gtc061.jpg"
+    ],
+    "specifications": [
+      {
+        "label": "Brand",
+        "value": "MALVIN"
+      },
+      {
+        "label": "Size",
+        "value": "4 Inches"
+      },
+      {
+        "label": "Weight",
+        "value": "120-125 g"
+      }
+    ]
+  },
+  {
+    "id": "gtc062",
+    "code": "GTC062",
+    "name": "SS Connection Pipe",
+    "category": "Pipes & Hoses",
+    "description": "Flexible braided stainless steel connection pipe for wash basin, geyser, and cistern water supply connections in 18 to 36 inch lengths.",
+    "unit": "Piece",
+    "badge": "",
+    "deal": false,
+    "dealLabel": "",
+    "sizes": [
+      "18 Inches",
+      "24 Inches",
+      "30 Inches",
+      "36 Inches"
+    ],
+    "packetSizes": [],
+    "image": "/images/products/gtc062.jpg",
+    "images": [
+      "/images/products/gtc062.jpg"
+    ],
+    "specifications": [
+      {
+        "label": "Available Sizes",
+        "value": "18, 24, 30, 36 Inches"
+      }
+    ]
+  },
+  {
+    "id": "gtc063",
+    "code": "GTC063",
+    "name": "SS Zali Square",
+    "brand": "MALVIN",
+    "category": "Bathroom Accessories",
+    "description": "MALVIN 5×5 square stainless steel floor drain grating (zali) with slotted channels for fast drainage and clean bathroom flooring.",
+    "unit": "Piece",
+    "badge": "",
+    "deal": false,
+    "dealLabel": "",
+    "sizes": [
+      "5×5"
+    ],
+    "packetSizes": [],
+    "image": "/images/products/gtc063.jpg",
+    "images": [
+      "/images/products/gtc063.jpg"
+    ],
+    "specifications": [
+      {
+        "label": "Brand",
+        "value": "MALVIN"
+      },
+      {
+        "label": "Size",
+        "value": "5×5"
+      }
+    ]
+  },
+  {
+    "id": "gtc064",
+    "code": "GTC064",
+    "name": "SS POP UP waste coupling",
+    "brand": "ZANTEX",
+    "category": "Bathroom Accessories",
+    "description": "ZANTEX 3-inch stainless steel pop-up waste coupling for wash basins and sinks, featuring smooth pop-up drain operation and secure sealing washers.",
+    "unit": "Piece",
+    "badge": "",
+    "deal": false,
+    "dealLabel": "",
+    "sizes": [
+      "3 Inches"
+    ],
+    "packetSizes": [],
+    "image": "/images/products/gtc048_3in.jpg",
+    "images": [
+      "/images/products/gtc048_3in.jpg"
+    ],
+    "specifications": [
+      {
+        "label": "Brand",
+        "value": "ZANTEX"
+      },
+      {
+        "label": "Size",
+        "value": "3 Inches"
+      },
+      {
+        "label": "Weight",
+        "value": "150g"
+      }
+    ]
   }
 ];
 
-export function getProductSlug(nameOrCode) {
-  if (!nameOrCode) return '';
-  return String(nameOrCode)
+function slugifyText(value) {
+  if (!value) return '';
+  return String(value)
     .toLowerCase()
     .trim()
     .replace(/[^\w\s-]/g, '')
@@ -1569,9 +2166,30 @@ export function getProductSlug(nameOrCode) {
     .replace(/^-+|-+$/g, '');
 }
 
+export function getProductSlug(nameOrProduct) {
+  if (!nameOrProduct) return '';
+  if (typeof nameOrProduct === 'object') {
+    const base = slugifyText(nameOrProduct.name || nameOrProduct.code);
+    const sameSlugCount = products.filter(p => slugifyText(p.name) === base).length;
+    if (sameSlugCount > 1 && nameOrProduct.id) {
+      return `${base}-${nameOrProduct.id}`;
+    }
+    return base;
+  }
+  return slugifyText(nameOrProduct);
+}
+
 export function getProductBySlug(slug) {
   if (!slug) return null;
-  return products.find(p => getProductSlug(p.name) === slug || p.id === slug || (p.code && p.code.toLowerCase() === slug.toLowerCase())) || null;
+  return (
+    products.find(
+      p =>
+        getProductSlug(p) === slug ||
+        slugifyText(p.name) === slug ||
+        p.id === slug ||
+        (p.code && p.code.toLowerCase() === slug.toLowerCase())
+    ) || null
+  );
 }
 
 export function getProductById(id) {

@@ -18,10 +18,15 @@ export function CartProvider({ children }) {
     localStorage.setItem('gaba-cart', JSON.stringify(cartItems));
   }, [cartItems]);
 
-  const addItem = (product, quantity = 1, selectedPacket = null, selectedSize = null) => {
+  const addItem = (product, quantity = 1, selectedPacket = null, selectedSize = null, selectedShape = null) => {
     const packet = selectedPacket || (product.packetSizes && product.packetSizes.length > 0 ? product.packetSizes[0] : null);
     const size = selectedSize || (product.sizes && product.sizes.length > 0 ? product.sizes[0] : null);
-    const itemKey = `${product.id}-${size || 'default'}-${packet || 'default'}`;
+    const shape = selectedShape || (product.shapes && product.shapes.length > 0 ? product.shapes[0] : null);
+    const itemKey = `${product.id}-${size || 'default'}-${shape || 'default'}-${packet || 'default'}`;
+    const variantDetail = size && product.variantDetails ? product.variantDetails[size] : null;
+    const itemImage = (variantDetail && variantDetail.image) || product.image;
+    const itemBrand = (variantDetail && variantDetail.brand) || product.brand;
+    const itemWeight = variantDetail && variantDetail.weight;
 
     setCartItems(prev => {
       const existing = prev.find(item => item.itemKey === itemKey);
@@ -32,21 +37,34 @@ export function CartProvider({ children }) {
             : item
         );
       }
-      return [...prev, { ...product, itemKey, selectedPacket: packet, selectedSize: size, quantity }];
+      return [
+        ...prev,
+        {
+          ...product,
+          image: itemImage,
+          ...(itemBrand ? { brand: itemBrand } : {}),
+          ...(itemWeight ? { weight: itemWeight } : {}),
+          itemKey,
+          selectedPacket: packet,
+          selectedSize: size,
+          ...(shape ? { selectedShape: shape } : {}),
+          quantity,
+        },
+      ];
     });
   };
 
-  const removeItem = (id) => {
-    setCartItems(prev => prev.filter(item => item.id !== id));
+  const removeItem = (idOrKey) => {
+    setCartItems(prev => prev.filter(item => (item.itemKey || item.id) !== idOrKey));
   };
 
-  const updateQuantity = (id, quantity) => {
+  const updateQuantity = (idOrKey, quantity) => {
     if (quantity < 1) {
-      removeItem(id);
+      removeItem(idOrKey);
       return;
     }
     setCartItems(prev =>
-      prev.map(item => item.id === id ? { ...item, quantity } : item)
+      prev.map(item => (item.itemKey || item.id) === idOrKey ? { ...item, quantity } : item)
     );
   };
 

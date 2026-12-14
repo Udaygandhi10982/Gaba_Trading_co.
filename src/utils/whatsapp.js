@@ -10,14 +10,20 @@ export function generateWhatsAppMessage(cartItems, customerInfo = {}) {
   const itemLines = cartItems.map((item, i) => {
     const num = i + 1;
     const codeTag = item.code ? ` (Code: ${item.code})` : '';
-    const sizeTag = item.selectedSize ? `\n   Size: ${item.selectedSize}` : '';
+    const brandTag = item.brand ? `\n   Brand: ${item.brand}` : '';
+    const sizeTag = item.selectedSize ? `\n   ${item.variantLabel || 'Size'}: ${item.selectedSize}` : '';
+    const weightTag = item.weight ? `\n   Weight: ${item.weight}` : '';
+    const shapeTag = item.selectedShape ? `\n   Shape: ${item.selectedShape}` : '';
     const packetTag = item.selectedPacket ? `\n   Packing/Packet: ${item.selectedPacket}` : '';
 
     if (item.price != null) {
       const subtotal = item.price * item.quantity;
       return (
         `${num}. ${item.name}${codeTag}` +
+        `${brandTag}` +
         `${sizeTag}` +
+        `${weightTag}` +
+        `${shapeTag}` +
         `${packetTag}` +
         `\n   Quantity: ${item.quantity} ${item.unit || 'Piece'}` +
         `\n   Price: ₹${item.price} / ${item.unit || 'Piece'}` +
@@ -26,7 +32,10 @@ export function generateWhatsAppMessage(cartItems, customerInfo = {}) {
     } else {
       return (
         `${num}. ${item.name}${codeTag}` +
+        `${brandTag}` +
         `${sizeTag}` +
+        `${weightTag}` +
+        `${shapeTag}` +
         `${packetTag}` +
         `\n   Quantity: ${item.quantity} ${item.unit || 'Piece'}` +
         `\n   Price: Wholesale Inquiry`

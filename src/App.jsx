@@ -16,7 +16,7 @@ import CartDrawer from './components/CartDrawer';
 import ProductDetailPage from './components/ProductDetailPage';
 import MobileApp from './components/MobileApp';
 import InstallBanner from './components/InstallBanner';
-import { products, getProductSlug } from './data/products';
+import { getProductBySlug } from './data/products';
 
 export default function App() {
   const [selectedCategory, setSelectedCategory] = useState('all');
@@ -72,12 +72,12 @@ export default function App() {
   // App-scoped product route: /app/products/:slug
   const appProductMatch = currentPath.match(/^\/app\/products\/([^/]+)/);
   const appSlug = appProductMatch ? appProductMatch[1] : null;
-  const activeAppProduct = appSlug ? products.find(p => getProductSlug(p.name) === appSlug) : null;
+  const activeAppProduct = appSlug ? getProductBySlug(appSlug) : null;
 
   // Web-scoped product route: /products/:slug
   const webProductMatch = currentPath.match(/^\/products\/([^/]+)/);
   const webSlug = webProductMatch ? webProductMatch[1] : null;
-  const activeWebProduct = webSlug ? products.find(p => getProductSlug(p.name) === webSlug) : null;
+  const activeWebProduct = webSlug ? getProductBySlug(webSlug) : null;
 
   return (
     <CartProvider>

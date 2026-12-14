@@ -85,7 +85,7 @@ export default function MobileApp({ activeProduct, currentPath, setSelectedCateg
   };
 
   const handleProductTap = (product) => {
-    const slug = getProductSlug(product.name);
+    const slug = getProductSlug(product);
     window.history.pushState(null, '', `/app/products/${slug}`);
     window.dispatchEvent(new Event('popstate'));
   };
@@ -901,9 +901,11 @@ Thank you.`;
 
                   {cartItems.length > 0 ? (
                     <div className="space-y-3.5 mb-6">
-                      {cartItems.map(item => (
+                      {cartItems.map(item => {
+                        const rowKey = item.itemKey || item.id;
+                        return (
                         <div 
-                          key={item.id}
+                          key={rowKey}
                           className="flex items-center gap-3.5 p-3 bg-white border border-gray-150 rounded-xl shadow-sm"
                         >
                           <div className="w-14 h-14 bg-gray-50 rounded-lg overflow-hidden flex items-center justify-center p-1 shrink-0">
@@ -920,14 +922,14 @@ Thank you.`;
 
                           <div className="flex flex-col items-end gap-2 shrink-0">
                             <button
-                              onClick={() => removeItem(item.id)}
+                              onClick={() => removeItem(rowKey)}
                               className="text-[10px] text-red-500 font-bold hover:text-red-700 cursor-pointer"
                             >
                               Remove
                             </button>
                             <div className="flex items-center border border-gray-200 rounded-md overflow-hidden bg-white shadow-sm h-7">
                               <button
-                                onClick={() => updateQuantity(item.id, Math.max(1, item.quantity - 1))}
+                                onClick={() => updateQuantity(rowKey, Math.max(1, item.quantity - 1))}
                                 className="w-6.5 h-full flex items-center justify-center hover:bg-gray-50"
                               >
                                 <Minus size={10} className="text-gray-500" />
@@ -936,7 +938,7 @@ Thank you.`;
                                 {item.quantity}
                               </span>
                               <button
-                                onClick={() => updateQuantity(item.id, item.quantity + 1)}
+                                onClick={() => updateQuantity(rowKey, item.quantity + 1)}
                                 className="w-6.5 h-full flex items-center justify-center hover:bg-gray-50"
                               >
                                 <Plus size={10} className="text-gray-500" />
@@ -944,7 +946,8 @@ Thank you.`;
                             </div>
                           </div>
                         </div>
-                      ))}
+                        );
+                      })}
                     </div>
                   ) : (
                     <div className="py-16 text-center">
